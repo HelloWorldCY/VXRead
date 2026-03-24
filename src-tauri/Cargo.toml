@@ -1,0 +1,19 @@
+[package]
+name = "wxread"
+version = "0.1.0"
+edition = "2021"
+author = ""
+license = "ISC"
+description = "微信读书PC客户端 - Tauri轻量版"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+tauri = { version = "^2.0.0", features = [] }
+
+[build-dependencies]
+tauri-build = { version = "^2.0.0", features = [] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

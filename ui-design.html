@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微信读书PC客户端 - UI设计</title>
+    <style>
+        :root {
+            --primary-color: #07C160;
+            --secondary-color: #F5F5F5;
+            --text-color: #333333;
+            --text-light: #666666;
+            --border-color: #E5E5E5;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 32px;
+            --spacing-xl: 48px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #F8F8F8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            border-radius: var(--radius);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 500;
+            margin: var(--spacing-lg) 0 var(--spacing-md);
+            color: var(--text-color);
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: var(--spacing-md) 0 var(--spacing-sm);
+            color: var(--text-color);
+        }
+
+        p {
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-light);
+        }
+
+        .section {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            border-radius: var(--radius);
+        }
+
+        .mockup {
+            background-color: var(--secondary-color);
+            border-radius: var(--radius);
+            padding: var(--spacing-md);
+            margin: var(--spacing-sm) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .window-header {
+            background-color: #F0F0F0;
+            padding: 8px 12px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            display: flex;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .control-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .close-button {
+            background-color: #FF5F56;
+        }
+
+        .minimize-button {
+            background-color: #FFBD2E;
+        }
+
+        .maximize-button {
+            background-color: #27CA3F;
+        }
+
+        .window-title {
+            flex: 1;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .app-content {
+            margin-top: 32px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-screen {
+            text-align: center;
+            padding: var(--spacing-lg);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 auto var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .login-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: var(--spacing-md);
+            transition: background-color 0.2s;
+        }
+
+        .login-button:hover {
+            background-color: #06A850;
+        }
+
+        .reading-screen {
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            border-radius: 0 0 var(--radius) var(--radius);
+            position: relative;
+        }
+
+        .reading-content {
+            padding: var(--spacing-lg);
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .book-info {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .book-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .book-author {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .book-content {
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+
+        .feature-card {
+            background-color: var(--secondary-color);
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 auto var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .feature-title {
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .footer {
+            margin-top: var(--spacing-xl);
+            padding: var(--spacing-md);
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>微信读书PC客户端 - UI设计</h1>
+            <p>基于Electron的微信读书桌面应用，提供干净整洁的阅读体验</p>
+        </header>
+
+        <div class="section">
+            <h2>功能特性</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <div class="feature-title">网页嵌套</div>
+                    <div class="feature-desc">完整嵌入微信读书网页版，保持所有功能</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <div class="feature-title">界面优化</div>
+                    <div class="feature-desc">去除网页工具栏和边框，提供干净整洁的界面</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">登录状态保存</div>
+                    <div class="feature-desc">自动保存登录状态，无需每次启动重新登录</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <div class="feature-title">Windows支持</div>
+                    <div class="feature-desc">专为Windows平台优化，提供最佳体验</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>界面设计</h2>
+            
+            <h3>登录界面</h3>
+            <div class="mockup">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <div class="control-button close-button"></div>
+                        <div class="control-button minimize-button"></div>
+                        <div class="control-button maximize-button"></div>
+                    </div>
+                    <div class="window-title">微信读书</div>
+                </div>
+                <div class="app-content">
+                    <div class="login-screen">
+                        <div class="logo">微读</div>
+                        <h3>欢迎使用微信读书</h3>
+                        <p>请使用微信扫码登录</p>
+                        <button class="login-button">微信扫码登录</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3>阅读界面</h3>
+            <div class="mockup">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <div class="control-button close-button"></div>
+                        <div class="control-button minimize-button"></div>
+                        <div class="control-button maximize-button"></div>
+                    </div>
+                    <div class="window-title">微信读书 - 阅读中</div>
+                </div>
+                <div class="app-content">
+                    <div class="reading-screen">
+                        <div class="reading-content">
+                            <div class="book-info">
+                                <div class="book-title">示例书籍</div>
+                                <div class="book-author">作者：示例作者</div>
+                            </div>
+                            <div class="book-content">
+                                <p>第一章 开始</p>
+                                <p>这是一段示例文本，展示了微信读书PC客户端的阅读界面。客户端将微信读书网页版嵌入到桌面应用中，提供更干净整洁的阅读体验。</p>
+                                <p>通过Electron技术，我们实现了对微信读书网页的完整嵌套，同时去除了不必要的工具栏和边框，让阅读更加专注。</p>
+                                <p>登录状态会被自动保存，下次启动应用时无需重新登录，为用户提供了更便捷的使用体验。</p>
+                                <p>客户端支持Windows平台，为PC用户提供了专属的阅读工具。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>技术实现</h2>
+            <ul>
+                <li>使用Electron创建桌面应用</li>
+                <li>使用electron-store存储登录状态</li>
+                <li>加载微信读书网页并清理界面</li>
+                <li>保存cookie以维持登录状态</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>未来计划</h2>
+            <ul>
+                <li>增加托盘图标支持</li>
+                <li>优化窗口大小和布局</li>
+                <li>添加快捷键支持</li>
+                <li>实现更多自定义功能</li>
+            </ul>
+        </div>
+
+        <footer class="footer">
+            <p>微信读书PC客户端 - UI设计 © 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

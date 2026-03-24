@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2.0",
+  "identifier": "com.wxread.app",
+  "productName": "微信读书-三人行工作室",
+  "version": "1.0.0",
+  "build": {
+    "frontendDist": "../public"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "微信读书-三人行工作室",
+        "width": 1200,
+        "height": 800,
+        "center": true,
+        "resizable": true,
+        "decorations": true
+      }
+    ]
+  }
+}

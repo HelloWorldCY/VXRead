@@ -1,0 +1,23 @@
+{
+  "name": "wxread",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build:tauri": "tauri build"
+  },
+  "keywords": [
+    "微信读书",
+    "tauri",
+    "pc客户端"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "微信读书PC客户端",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
+  }
+}
